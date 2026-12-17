@@ -263,6 +263,117 @@ h1 {
 .float-card span { font-size: 13px; color: var(--soft); }
 
 .route { padding: 20px 0 70px; }
+
+.resume, .skills, .projects { padding: 20px 0 64px; }
+.resume-sheet, .project-card {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent 120px),
+    var(--paper);
+  color: var(--paper-ink);
+  border-radius: 24px;
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.resume-sheet {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 36px;
+  padding: 32px;
+}
+.resume-intro h3, .project-copy h3, .skill-card h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+}
+.resume-intro h3 { font-size: clamp(36px, 5vw, 56px); line-height: 0.95; }
+.resume-intro p:last-child, .resume-intro p + p { color: var(--soft); }
+.resume-facts { margin: 0; display: grid; gap: 16px; }
+.resume-facts div {
+  padding-top: 12px;
+  border-top: 1px solid rgba(28, 24, 20, 0.12);
+}
+.resume-facts dt {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.resume-facts dd { margin: 4px 0 0; font-size: 17px; }
+.resume-facts a, .footer-tour a { color: var(--coral-deep); }
+
+.skill-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+.skill-card {
+  background: rgba(246, 241, 231, 0.06);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px 16px 20px;
+  min-height: 210px;
+}
+.skill-mark {
+  display: block;
+  margin-bottom: 28px;
+  color: var(--gold);
+  font-family: var(--serif);
+  letter-spacing: 0.08em;
+}
+.skill-card h3 { font-size: 26px; color: var(--ink); }
+.skill-card p { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+
+.project-card {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 28px;
+  align-items: center;
+  padding: 28px;
+}
+.project-copy h3 { font-size: clamp(40px, 5vw, 64px); line-height: 0.95; }
+.project-copy p { color: var(--soft); max-width: 460px; }
+.project-preview {
+  display: grid;
+  align-content: end;
+  gap: 6px;
+  min-height: 280px;
+  padding: 22px;
+  border-radius: 18px;
+  text-decoration: none;
+  color: var(--ink);
+  background:
+    radial-gradient(420px 220px at 80% 0%, rgba(224, 177, 90, 0.45), transparent 60%),
+    radial-gradient(320px 180px at 0% 100%, rgba(31, 157, 138, 0.4), transparent 55%),
+    #102833;
+  box-shadow: inset 0 0 0 1px rgba(246, 241, 231, 0.12);
+  transition: transform 0.25s ease;
+}
+.project-preview:hover { transform: translateY(-4px); }
+.preview-mark {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  margin-bottom: auto;
+  border-radius: 16px;
+  background: var(--ink);
+  color: var(--paper-ink);
+  font-family: var(--serif);
+  font-size: 28px;
+}
+.project-preview strong {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 560;
+}
+.project-preview span, .project-preview em {
+  color: var(--muted);
+  font-style: normal;
+  font-size: 14px;
+}
 .section-head { max-width: 640px; margin-bottom: 28px; }
 .section-head h2 {
   margin: 0;
@@ -814,7 +925,10 @@ img[data-key="anjo"] { object-position: center 46%; }
   .day-sheet, .day-sheet:nth-of-type(even), .day-sheet:nth-of-type(odd),
   .js .day-sheet.in:nth-of-type(even), .js .day-sheet.in:nth-of-type(odd) { transform: none; }
   .day-head, .ticket, .footer-grid, .certificate-layout { flex-direction: column; align-items: flex-start; }
-  .certificate-layout { display: grid; grid-template-columns: 1fr; }
+  .certificate-layout, .resume-sheet, .project-card, .skill-grid { display: grid; grid-template-columns: 1fr; }
+  .skill-grid { grid-template-columns: 1fr 1fr; }
+  .nav { padding-inline: 18px; }
+  .nav nav { gap: 10px 14px; }
   .day-place, .footer-tour { text-align: left; }
   .notebook { grid-template-columns: 1fr; max-height: calc(100vh - 24px); overflow: auto; }
   .notebook-photo { height: 220px; }
